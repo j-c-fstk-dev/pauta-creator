@@ -28,3 +28,9 @@ Importe este repositório pela integração GitHub do Netlify. Selecione a branc
 ### Alcance desta versão
 
 Há uma conta e uma origem por campanha, com várias entregas e baixas em reais. O saldo considera o cachê confirmado e os recebimentos lançados. O teste inicial usa links para arquivos. Use dados fictícios durante a avaliação. Login, compartilhamento entre usuários, cópia de segurança no servidor, armazenamento de contratos e códigos sigilosos, estornos e coleta de analytics são etapas posteriores do blueprint.
+
+## Logins e backup
+
+Em **Estúdio → Logins e backup**, configure o PIN local no primeiro acesso. A área pessoal guarda as credenciais separadamente dos cadastros públicos do piloto, com AES-GCM de 256 bits, derivação PBKDF2-SHA-256 e uma chave de instalação no IndexedDB. A área bloqueia ao sair ou após cinco minutos sem interação. Use HTTPS ou localhost.
+
+Para trocar de aparelho, desbloqueie, crie uma senha de backup e baixe o arquivo criptografado. No destino, configure o PIN local, selecione o arquivo, digite a senha do backup e confira a prévia antes de confirmar a substituição. O arquivo inclui o cofre e as cinco coleções do espaço pessoal. A demonstração fica de fora. A senha do arquivo permite recuperar o conteúdo mesmo se o PIN original for perdido. Se perder ambos os meios de acesso, o aplicativo não consegue recuperar as senhas.
