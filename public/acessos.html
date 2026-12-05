@@ -13,7 +13,8 @@
 <form class="detail" id="credential" hidden autocomplete="off"><h2>Dados de acesso</h2>
 <label class="field">Serviço<select name="service"><option>Instagram</option><option>Facebook</option><option>YouTube</option><option>TikTok</option><option>E-mail</option></select></label>
 <label class="field" id="handle-label">Handle ou nome de usuário<input name="handle" maxlength="200"></label>
-<label class="field">E-mail de login<input required type="email" name="email"></label>
+<label class="field">E-mail de login<input type="email" name="email"></label>
+<label class="field" id="phone-label">Telefone de login (com DDD ou código do país)<input type="tel" name="phone" maxlength="40"></label>
 <label class="field">Senha da conta<input required type="password" name="password" autocomplete="new-password"></label>
 <button type="button" id="reveal">Mostrar senha</button>
 <label class="field" id="ig-label">Instagram principal<select name="instagram"></select></label>

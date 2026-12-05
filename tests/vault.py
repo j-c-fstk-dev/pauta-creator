@@ -14,10 +14,12 @@ def unlock(page, pin, first=False):
     form.locator("button").click()
     expect(page.locator("#private")).to_be_visible()
 
-def credential(page, service, email, secret, handle=""):
+def credential(page, service, email, secret, handle="", phone=""):
     page.locator("#add").click()
     form = page.locator("#credential")
     form.locator("[name=service]").select_option(service)
+    if phone:
+        form.locator("[name=phone]").fill(phone)
     if handle:
         form.locator("[name=handle]").fill(handle)
     if service == "Facebook":
@@ -33,7 +35,7 @@ with sync_playwright() as pw, TemporaryDirectory() as tmp:
     first.goto(URL)
     unlock(first, "98273154", first=True)
     credential(first, "Instagram", "ig@example.org", "segredo-ig", "@demo")
-    credential(first, "Facebook", "fb@example.org", "segredo-fb")
+    credential(first, "Facebook", "", "segredo-fb", phone="+55 11 99999-0000")
     expect(first.locator("#entries")).to_contain_text("Instagram principal: @demo")
     first.locator("#entries button").last.click()
     first.locator("#reveal").click()
@@ -48,7 +50,7 @@ with sync_playwright() as pw, TemporaryDirectory() as tmp:
         first.locator("#backup button").click()
     archive = Path(tmp, "backup.json")
     download.value.save_as(archive)
-    for value in ["segredo-ig", "ig@example.org", "Job de teste"]:
+    for value in ["segredo-ig", "ig@example.org", "+55 11 99999-0000", "Job de teste"]:
         assert value not in archive.read_text()
     first.locator("#lock").click()
     first.locator("#gate [name=pin]").fill("11111111")
@@ -73,6 +75,7 @@ with sync_playwright() as pw, TemporaryDirectory() as tmp:
     unlock(second, "71439285")
     expect(second.locator("#entries")).to_contain_text("Instagram principal: @demo")
     assert "Job de teste" in second.evaluate("localStorage.getItem('pauta-creator-v1:personal')")
+    expect(second.locator("#entries")).to_contain_text("+55 11 99999-0000")
     second.reload()
     expect(second.locator("#private")).to_be_hidden()
     browser.close()

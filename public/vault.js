@@ -56,7 +56,7 @@ function renderEntries() {
     title.textContent = item.service + (item.handle ? " · " + item.handle : "");
     const email = document.createElement("p");
     const instagram = session.entries.find(i => i.id === item.instagram);
-    email.textContent = item.email + (instagram ? " · Instagram principal: " + (instagram.handle || instagram.email) : "");
+    email.textContent = [item.email, item.phone].filter(Boolean).join(" · ") + (instagram ? " · Instagram principal: " + (instagram.handle || instagram.email || instagram.phone) : "");
     description.append(title, email);
     const edit = document.createElement("button");
     edit.textContent = "Ver ou editar";
@@ -70,7 +70,9 @@ function renderEntries() {
 function fields() {
   const form = $("#credential");
   $("#ig-label").hidden = form.elements.service.value !== "Facebook";
-  $("#handle-label").hidden = form.elements.service.value === "E-mail";
+  const mailbox = form.elements.service.value === "E-mail";
+  $("#handle-label").hidden = $("#phone-label").hidden = mailbox;
+  form.elements.email.required = mailbox;
 }
 function openEditor(item) {
   resetEditor();
@@ -78,10 +80,10 @@ function openEditor(item) {
   const form = $("#credential");
   form.elements.instagram.replaceChildren(new Option("Sem vínculo", ""));
   for (const ig of session.entries.filter(i => i.service === "Instagram" && i.id !== editing)) {
-    form.elements.instagram.add(new Option(ig.handle || ig.email, ig.id));
+    form.elements.instagram.add(new Option(ig.handle || ig.email || ig.phone, ig.id));
   }
-  if (item) for (const name of ["service","handle","email","password","instagram"]) {
-    form.elements[name].value = item[name];
+  if (item) for (const name of ["service","handle","email","phone","password","instagram"]) {
+    form.elements[name].value = item[name] ?? "";
   }
   form.hidden = false;
   fields();
@@ -99,6 +101,7 @@ function validate(snapshot) {
   for (const item of entries) {
     if (!item || !services.includes(item.service) ||
         ["id","email","handle","password","instagram"].some(k => typeof item[k] !== "string") ||
+        (item.phone !== undefined && typeof item.phone !== "string") ||
         !item.id || ids.has(item.id)) invalid();
     ids.add(item.id);
   }
@@ -181,7 +184,12 @@ $("#credential").onsubmit = run(async () => {
   const current = session;
   const values = Object.fromEntries(new FormData($("#credential")));
   if (values.service !== "Facebook") values.instagram = "";
-  if (values.service === "E-mail") values.handle = "";
+  values.phone = values.phone.trim();
+  if (values.service === "E-mail") {
+    values.handle = "";
+    values.phone = "";
+  }
+  if (!values.email && !values.phone) throw Error("Informe o e-mail ou o telefone de login.");
   if (values.service !== "Instagram" && current.entries.some(i => i.instagram === editing)) {
     throw Error("Remova primeiro o vínculo na conta do Facebook.");
   }
