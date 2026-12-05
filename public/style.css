@@ -466,3 +466,10 @@ footer {
   .metric, .metric + .metric { padding: 8px 0; display: flex; justify-content: space-between; align-items: baseline; gap: 8px; border-left: 0; }
   .metric + .metric { border-top: 1px solid var(--line); }
 }
+
+.vault.shell { max-width: 780px; padding-bottom: 3rem; }
+.vault [hidden] { display: none !important; }
+.vault .detail { margin-block: 1rem; }
+.vault .detail > :is(h2, p, button) { margin-bottom: .75rem; }
+.vault #gate { max-width: 440px; }
+.vault #status:not(:empty) { position: sticky; bottom: .5rem; padding: .8rem; background: var(--ink); color: white; border-radius: 6px; }

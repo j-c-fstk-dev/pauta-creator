@@ -14,3 +14,4 @@ jobs:
       - run: |
           python -m http.server 8173 --directory public &
           python tests/pilot.py
+          python tests/vault.py

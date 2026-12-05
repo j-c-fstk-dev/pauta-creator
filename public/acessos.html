@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; object-src 'none'; form-action 'none'; base-uri 'none'">
+<title>Logins e backup · Pauta Creator</title><link rel="icon" href="icon.svg"><link rel="stylesheet" href="style.css"><script type="module" src="vault.js"></script></head>
+<body><header><div class="shell mast"><a href="./#cadastros" class="brand"><img alt="" src="icon.svg">Pauta<span>Creator</span></a><a href="./#cadastros">Voltar ao painel</a></div></header>
+<main class="vault shell"><div class="head"><div><p class="eyebrow">Meu estúdio</p><h1>Logins e backup</h1></div><button hidden id="lock">Bloquear</button></div>
+<form id="gate" class="detail"><h2 id="gate-title">Desbloquear</h2><p id="hint"></p>
+<label class="field">PIN deste dispositivo<input name="pin" type="password" inputmode="numeric" pattern="[0-9]{8,32}" maxlength="32" required autocomplete="off"></label>
+<label class="field" id="confirm-label">Confirmar PIN<input name="confirm" type="password" inputmode="numeric" autocomplete="off"></label>
+<button class="primary" id="enter">Desbloquear</button></form>
+<section id="private" hidden>
+<div class="section"><h2>Contas de acesso</h2><button id="add">Adicionar login</button></div><div id="entries"></div>
+<form class="detail" id="credential" hidden autocomplete="off"><h2>Dados de acesso</h2>
+<label class="field">Serviço<select name="service"><option>Instagram</option><option>Facebook</option><option>YouTube</option><option>TikTok</option><option>E-mail</option></select></label>
+<label class="field" id="handle-label">Handle ou nome de usuário<input name="handle" maxlength="200"></label>
+<label class="field">E-mail de login<input type="email" name="email"></label>
+<label class="field" id="phone-label">Telefone de login (com DDD ou código do país)<input type="tel" name="phone" maxlength="40"></label>
+<label class="field">Senha da conta<input required type="password" name="password" autocomplete="new-password"></label>
+<button type="button" id="reveal">Mostrar senha</button>
+<label class="field" id="ig-label">Instagram principal<select name="instagram"></select></label>
+<div class="actions"><button class="primary">Salvar login</button><button type="button" id="cancel">Cancelar</button></div></form>
+<div class="section"><h2>Backup do meu estúdio</h2></div>
+<p>Inclui logins, contas, plataformas, campanhas, entregas e recebimentos do espaço pessoal. Guarde a senha do arquivo para restaurá-lo em outro dispositivo.</p>
+<form id="backup" class="detail"><label class="field">Criar senha do backup (mínimo 16 caracteres)<input required minlength="16" type="password" name="pass" autocomplete="new-password"></label><label class="field">Confirmar senha do backup<input required type="password" name="confirm" autocomplete="new-password"></label><button>Baixar backup criptografado</button></form>
+<form id="restore" class="detail"><label class="field">Arquivo de backup<input required type="file" name="file" accept=".json"></label><label class="field">Senha do arquivo<input required type="password" name="pass" autocomplete="off"></label><button>Conferir backup</button></form>
+<section hidden id="preview" class="detail"><p id="counts"></p><p>A restauração substitui os logins e os dados do espaço pessoal deste navegador.</p><button id="apply">Confirmar substituição</button><button id="discard">Cancelar restauração</button></section>
+</section><p role="status" aria-live="polite" id="status"></p></main></body></html>

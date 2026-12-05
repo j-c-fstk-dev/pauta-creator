@@ -24,7 +24,7 @@ const stages = [
   "Pendente de publicar",
   "Concluída",
 ];
-const networks = ["Instagram", "TikTok", "YouTube"];
+const networks = ["Instagram", "TikTok", "YouTube", "Facebook"];
 const money = (cents) =>
   (cents / 100).toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
 function date(offset = 0) {
